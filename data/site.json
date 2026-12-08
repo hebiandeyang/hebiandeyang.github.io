@@ -1,0 +1,61 @@
+{
+  "brand": "河边的羊",
+  "siteName": "河边的羊个人网站",
+  "nav": [
+    { "key": "index", "label": "首页", "href": "index.html" },
+    { "key": "aod",   "label": "点播", "href": "aod.html" },
+    { "key": "fccf",  "label": "戊城", "href": "fccf.html" },
+    { "key": "dload", "label": "下载", "href": "dload.html" }
+  ],
+  "home": {
+    "eyebrow": "河边的羊 · 个人网站",
+    "title": "在声波与城市之间，收藏一点热爱",
+    "lead": "这里是「河边的羊」的个人网站：收录我喜欢的电台节目点播，搭建虚构城市「戊城」的世界观与合作组织档案，也整理分享给朋友们的资料。整站由静态配置文件驱动，内容随时可以编辑更新。",
+    "tags": ["电台点播", "戊城世界观", "资料分享", "GitHub Pages"],
+    "introTitle": "这个网站是什么",
+    "introTitle2": "网站里都有什么",
+    "intro": "「河边的羊」是我的个人站点，把散落各处的兴趣放在一起：",
+    "introList": [
+      "点播：把各个电台的节目回放集中起来，随时回听；",
+      "戊城：一个我参与创作与协作的虚构城市世界，记录它的组织、日志与风光；",
+      "下载：整理文档、音频、图片与实用工具，和朋友分享。"
+    ],
+    "introNote": "整站无需数据库，内容都写在 data/ 目录的 JSON 配置文件里——改一处配置，页面随之更新。"
+  },
+  "footerCols": [
+    {
+      "title": "板块",
+      "links": [
+        { "label": "首页", "href": "index.html" },
+        { "label": "点播", "href": "aod.html" },
+        { "label": "戊城", "href": "fccf.html" },
+        { "label": "下载", "href": "dload.html" }
+      ]
+    },
+    {
+      "title": "点播",
+      "links": [
+        { "label": "禾听", "href": "aod/vmgradio/index.html" },
+        { "label": "回南广播公司", "href": "aod/hrtvradio/index.html" },
+        { "label": "延庆人民广播电台", "href": "aod/yqfm/index.html" }
+      ]
+    },
+    {
+      "title": "戊城媒体",
+      "links": [
+        { "label": "戊城日志 · 公众号", "href": "fccf.html#media" },
+        { "label": "嘉楠服务器 · 公众号", "href": "fccf.html#media" },
+        { "label": "新禾视点 · B站", "href": "fccf.html#media" }
+      ]
+    },
+    {
+      "title": "外部",
+      "links": [
+        { "label": "总台云听", "href": "https://www.radio.cn/" },
+        { "label": "北京广播网", "href": "https://www.rbc.cn" },
+        { "label": "不息传播", "href": "https://buxicim2026.github.io/buxicim/" }
+      ]
+    }
+  ],
+  "copyright": "© 河边的羊 · 由静态配置文件驱动 · GitHub Pages 托管"
+}

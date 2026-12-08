@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载 · 河边的羊</title>
+<meta name="description" content="下载板块：按分类整理文档、音频、图片与实用工具，方便取用。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e09a2d'/%3E%3Cpath d='M10 12h12M10 16h9M10 20h6' stroke='%23182330' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar"><div class="wrap" id="nav"></div></header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 id="heroTitle"></h1>
+      <p class="lead" id="heroLead"></p>
+      <div id="heroWave"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker" id="listKicker"></div><h2 id="listTitle"></h2></div>
+      <div class="cat-tabs" id="catTabs"></div>
+      <div class="grid file-grid" id="fileList"></div>
+      <div class="empty" id="empty" style="display:none">该分类暂无文件。</div>
+      <p class="muted" id="note" style="margin-top:18px;font-size:13px"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap" id="footer"></div></footer>
+
+<script src="js/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SITE_FALLBACK = {
+    "brand": "河边的羊",
+    "nav": [
+      { "key": "index", "label": "首页", "href": "index.html" },
+      { "key": "aod",   "label": "点播", "href": "aod.html" },
+      { "key": "fccf",  "label": "戊城", "href": "fccf.html" },
+      { "key": "dload", "label": "下载", "href": "dload.html" }
+    ],
+    "footerCols": [
+      { "title": "板块", "links": [
+        { "label": "首页", "href": "index.html" },
+        { "label": "点播", "href": "aod.html" },
+        { "label": "戊城", "href": "fccf.html" },
+        { "label": "下载", "href": "dload.html" } ] },
+      { "title": "点播", "links": [
+        { "label": "禾听", "href": "aod/vmgradio/index.html" },
+        { "label": "回南广播公司", "href": "aod/hrtvradio/index.html" },
+        { "label": "延庆人民广播电台", "href": "aod/yqfm/index.html" } ] },
+      { "title": "戊城媒体", "links": [
+        { "label": "戊城日志 · 公众号", "href": "fccf.html#media" },
+        { "label": "嘉楠服务器 · 公众号", "href": "fccf.html#media" },
+        { "label": "新禾视点 · B站", "href": "fccf.html#media" } ] },
+      { "title": "外部", "links": [
+        { "label": "总台云听", "href": "https://www.radio.cn/" },
+        { "label": "北京广播网", "href": "https://www.rbc.cn" },
+        { "label": "不息传播", "href": "https://buxicim2026.github.io/buxicim/" } ] }
+    ],
+    "copyright": "© 河边的羊 · 由静态配置文件驱动 · GitHub Pages 托管"
+  };
+
+  var DLOAD_FALLBACK = {
+    "eyebrow": "下载 · 资料分享",
+    "title": "整理与分享，按类取用",
+    "lead": "本站下载板块对应仓库中的 download/ 目录，按分类展示可下载内容。文件清单与分类可在 data/dload.json 中维护。",
+    "basePath": "download/",
+    "categories": [
+      { "key": "doc", "label": "文档" },
+      { "key": "img", "label": "图片" },
+      { "key": "aud", "label": "音频" },
+      { "key": "tool", "label": "工具" },
+      { "key": "pkg", "label": "资源包" }
+    ],
+    "files": [
+      { "name": "时代回南广播节目表.pdf", "cat": "doc", "note": "回南广播节目表" },
+      { "name": "2025高三生物科学备考.pdf", "cat": "doc", "note": "生物备考" },
+      { "name": "五中模板古典风格.ppt", "cat": "doc", "note": "PPT模板" },
+      { "name": "五中模板现代风格gai.ppt", "cat": "doc", "note": "PPT模板" },
+      { "name": "五中模板通用xiugai.ppt", "cat": "doc", "note": "PPT模板" },
+      { "name": "DSC_5022.JPG", "cat": "img" },
+      { "name": "DSC_6141.JPG", "cat": "img" },
+      { "name": "班级合影.zip", "cat": "img", "note": "班级合影" },
+      { "name": "中国空间站 神舟十八号航天员返回 20241104 回放精选片段.mp4", "cat": "aud", "note": "视频回放片段" },
+      { "name": "PotPlayerSetup.exe", "cat": "tool", "note": "播放器" },
+      { "name": "Geek Uninstaller_1.4.7.142.exe", "cat": "tool", "note": "卸载工具" },
+      { "name": "1.微软office卸载工具及教程.zip", "cat": "tool", "note": "Office卸载" },
+      { "name": "24-204型电客车真的正式版.mcpack", "cat": "pkg", "note": "车辆资源包" },
+      { "name": "CR8000.mcpack", "cat": "pkg", "note": "车辆资源包" },
+      { "name": "羊角B11 终版 6节.mcpack", "cat": "pkg", "note": "车辆资源包" },
+      { "name": "Clear glass V3 (ZH-CN).mcpack", "cat": "pkg", "note": "材质包" }
+    ],
+    "note": "提示：文件清单在 data/dload.json 的 files 中维护；链接自动指向仓库 download/ 目录。"
+  };
+
+  function iconFor(name) {
+    var ext = (name.split(".").pop() || "").toLowerCase();
+    if (ext === "pdf") return "pdf";
+    if (["doc", "docx", "docx ", "txt", "odt", "wps"].indexOf(ext) !== -1) return "doc";
+    if (["xls", "xlsx", "csv", "ods"].indexOf(ext) !== -1) return "xls";
+    if (["ppt", "pptx", "odp"].indexOf(ext) !== -1) return "ppt";
+    if (["jpg", "jpeg", "png", "gif", "webp", "bmp", "svg"].indexOf(ext) !== -1) return "img";
+    if (["mp3", "wav", "aac", "m4a", "flac", "ogg"].indexOf(ext) !== -1) return "aud";
+    if (["mp4", "mkv", "avi", "mov", "webm"].indexOf(ext) !== -1) return "aud";
+    if (["mcpack", "mcaddon", "zip", "rar", "7z"].indexOf(ext) !== -1) return "pkg";
+    if (["exe", "appx", "msi", "appx "].indexOf(ext) !== -1) return "tool";
+    return "doc";
+  }
+  function extLabel(name) { return (name.split(".").pop() || "").toUpperCase(); }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  Site.fetchJSON("data/site.json", SITE_FALLBACK).then(function (site) {
+    Site.renderShell(site, "dload");
+    return Site.fetchJSON("data/dload.json", DLOAD_FALLBACK);
+  }).then(function (d) {
+    set("heroEyebrow", esc(d.eyebrow));
+    set("heroTitle", esc(d.title));
+    set("heroLead", esc(d.lead));
+    document.getElementById("heroWave").innerHTML = Site.wave();
+    set("listKicker", "文件列表");
+    set("listTitle", "全部资源");
+    set("note", esc(d.note || ""));
+
+    var cats = d.categories || [];
+    var base = d.basePath || "download/";
+    var files = d.files || [];
+    var active = cats.length ? cats[0].key : "";
+
+    var tabsHost = document.getElementById("catTabs");
+    tabsHost.innerHTML = cats.map(function (c) {
+      var n = files.filter(function (f) { return f.cat === c.key; }).length;
+      return '<button class="cat-tab' + (c.key === active ? " active" : "") +
+        '" data-cat="' + c.key + '">' + esc(c.label) + "（" + n + "）</button>";
+    }).join("");
+
+    function render() {
+      var list = files.filter(function (f) { return f.cat === active; });
+      var host = document.getElementById("fileList");
+      var empty = document.getElementById("empty");
+      if (!list.length) { host.innerHTML = ""; empty.style.display = "block"; return; }
+      empty.style.display = "none";
+      host.innerHTML = list.map(function (f) {
+        var ext = extLabel(f.name);
+        var icon = iconFor(f.name);
+        var href = base + encodeURIComponent(f.name);
+        return '<div class="card file-item">' +
+          '<div class="f-icon ' + icon + '">' + esc(ext.slice(0, 4)) + "</div>" +
+          '<div class="f-name"><strong>' + esc(f.name) + "</strong>" +
+          "<span>" + esc(f.note || "") + "</span></div>" +
+          '<a class="f-dl" href="' + esc(href) + '" download>下载</a>' +
+          "</div>";
+      }).join("");
+    }
+
+    tabsHost.addEventListener("click", function (e) {
+      var btn = e.target.closest(".cat-tab");
+      if (!btn) return;
+      active = btn.getAttribute("data-cat");
+      tabsHost.querySelectorAll(".cat-tab").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      render();
+    });
+    render();
+  });
+
+  function set(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
+})();
+</script>
+</body>
+</html>

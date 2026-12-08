@@ -1,0 +1,48 @@
+{
+  "eyebrow": "点播 · 电台节目回放",
+  "title": "把想听的节目，留在这里随时回听",
+  "lead": "本站点播板块对应 GitHub 仓库里的 aod/ 目录：每个电台一个子目录，内含独立的静态节目页与播放资源。下面列出主要电台，以及更多外部点播入口。列表可在本文件的 radios / others 中随时增改。",
+  "radiosTitle": "主要电台",
+  "radios": [
+    {
+      "name": "禾听",
+      "en": "VMG Radio",
+      "freq": "V · M · G",
+      "page": "aod/vmgradio/index.html",
+      "desc": "禾听电台的点播与节目回放，节目按日期与栏目整理。"
+    },
+    {
+      "name": "回南广播公司",
+      "en": "HRTV Radio",
+      "freq": "H · R · T · V",
+      "page": "aod/hrtvradio/index.html",
+      "desc": "回南广播公司（原回南服务器，今回南特别自治区）的广播内容。"
+    },
+    {
+      "name": "延庆人民广播电台",
+      "en": "YQ FM",
+      "freq": "Y · Q · F · M",
+      "page": "aod/yqfm/index.html",
+      "desc": "延庆人民广播电台的节目点播与回放。"
+    }
+  ],
+  "othersTitle": "其他点播",
+  "others": [
+    {
+      "name": "总台云听",
+      "url": "https://www.radio.cn/",
+      "desc": "中央广播电视总台官方音频平台，海量电台与节目回放。"
+    },
+    {
+      "name": "北京广播网",
+      "url": "https://www.rbc.cn",
+      "desc": "北京广播电视台官方网站。"
+    },
+    {
+      "name": "不息传播",
+      "url": "https://buxicim2026.github.io/buxicim/",
+      "desc": "不息传播的网页站点。"
+    }
+  ],
+  "note": "提示：电台页路径在本文件 radios[].page 中维护；新增电台只需在 radios 列表里加一项即可。"
+}

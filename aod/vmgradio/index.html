@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>禾听 · 点播 · 河边的羊</title>
+<meta name="description" content="禾听（VMG Radio）节目点播与回放。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e09a2d'/%3E%3Cpath d='M10 12h12M10 16h9M10 20h6' stroke='%23182330' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<header class="topbar"><div class="wrap" id="nav"></div></header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 id="heroTitle"></h1>
+      <p class="lead" id="heroLead"></p>
+      <div class="station-info" id="stationInfo"></div>
+      <div id="heroWave"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker">节目列表</div><h2 id="groupsTitle"></h2></div>
+      <div id="groups"></div>
+      <p class="muted" id="note" style="margin-top:16px;font-size:13px"></p>
+      <div style="margin-top:22px"><a class="btn ghost" href="../../aod.html">← 返回点播</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap" id="footer"></div></footer>
+
+<script src="../../js/site.js"></script>
+<script src="../../js/station.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SITE_FALLBACK = {
+    "brand": "河边的羊",
+    "nav": [
+      { "key": "index", "label": "首页", "href": "../../index.html" },
+      { "key": "aod",   "label": "点播", "href": "../../aod.html" },
+      { "key": "fccf",  "label": "戊城", "href": "../../fccf.html" },
+      { "key": "dload", "label": "下载", "href": "../../dload.html" }
+    ],
+    "footerCols": [
+      { "title": "板块", "links": [
+        { "label": "首页", "href": "../../index.html" },
+        { "label": "点播", "href": "../../aod.html" },
+        { "label": "戊城", "href": "../../fccf.html" },
+        { "label": "下载", "href": "../../dload.html" } ] },
+      { "title": "点播", "links": [
+        { "label": "禾听", "href": "../../aod/vmgradio/index.html" },
+        { "label": "回南广播公司", "href": "../../aod/hrtvradio/index.html" },
+        { "label": "延庆人民广播电台", "href": "../../aod/yqfm/index.html" } ] },
+      { "title": "戊城媒体", "links": [
+        { "label": "戊城日志 · 公众号", "href": "../../fccf.html#media" },
+        { "label": "嘉楠服务器 · 公众号", "href": "../../fccf.html#media" },
+        { "label": "新禾视点 · B站", "href": "../../fccf.html#media" } ] },
+      { "title": "外部", "links": [
+        { "label": "总台云听", "href": "https://www.radio.cn/" },
+        { "label": "北京广播网", "href": "https://www.rbc.cn" },
+        { "label": "不息传播", "href": "https://buxicim2026.github.io/buxicim/" } ] }
+    ],
+    "copyright": "© 河边的羊 · 由静态配置文件驱动 · GitHub Pages 托管"
+  };
+
+  var ST_FALLBACK = {
+    "key": "vmgradio", "name": "禾听", "en": "VMG Radio", "freq": "V · M · G",
+    "eyebrow": "点播 · 禾听",
+    "title": "禾听节目点播",
+    "lead": "禾听电台的节目回放集中于此，按栏目分组。节目清单与音频地址在 data/stations/vmgradio.json 中维护。",
+    "groups": [
+      { "label": "常设栏目", "programs": [
+        { "title": "禾听早报", "time": "07:00–08:00", "cycle": "每日", "dur": "60分钟", "audio": "", "desc": "清晨的禾听新闻与资讯。" },
+        { "title": "禾听午间", "time": "12:00–13:00", "cycle": "每日", "dur": "60分钟", "audio": "", "desc": "午间综合节目。" },
+        { "title": "禾听夜话", "time": "21:00–22:00", "cycle": "每日", "dur": "60分钟", "audio": "", "desc": "夜间谈心与音乐。" }
+      ] },
+      { "label": "特别节目", "programs": [
+        { "title": "禾听周年特别直播", "time": "20:00–21:00", "cycle": "不定期", "dur": "60分钟", "audio": "", "desc": "台庆与节庆特别节目。" }
+      ] }
+    ],
+    "note": "说明：节目为示例条目，可在 data/stations/vmgradio.json 的 groups[].programs 中增删改；填入 audio 地址后即可在线播放与下载。"
+  };
+
+  Site.fetchJSON("../../data/site.json", SITE_FALLBACK).then(function (site) {
+    Site.renderShell(site, "aod");
+    return Site.fetchJSON("../../data/stations/vmgradio.json", ST_FALLBACK);
+  }).then(function (st) { renderStation(st); });
+})();
+</script>
+</body>
+</html>

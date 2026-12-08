@@ -1,0 +1,26 @@
+{
+  "key": "hrtvradio",
+  "name": "回南广播公司",
+  "en": "HRTV Radio",
+  "freq": "H · R · T · V",
+  "eyebrow": "点播 · 回南广播公司",
+  "title": "回南广播节目点播",
+  "lead": "回南广播公司（原回南服务器，今回南特别自治区）的广播内容汇总。节目清单与音频地址在 data/stations/hrtvradio.json 中维护。",
+  "groups": [
+    {
+      "label": "新闻栏目",
+      "programs": [
+        { "title": "回南早新闻", "time": "07:30–08:00", "cycle": "每日", "dur": "30分钟", "audio": "", "desc": "回南地区要闻速览。" },
+        { "title": "嘉楠聚焦", "time": "19:00–19:30", "cycle": "每日", "dur": "30分钟", "audio": "", "desc": "聚焦嘉楠与区域发展动态。" }
+      ]
+    },
+    {
+      "label": "综合与音乐",
+      "programs": [
+        { "title": "回南直播间", "time": "12:00–13:00", "cycle": "每日", "dur": "60分钟", "audio": "", "desc": "午间直播互动栏目。" },
+        { "title": "回南音乐现场", "time": "20:00–21:00", "cycle": "每日", "dur": "60分钟", "audio": "", "desc": "音乐与现场节目。" }
+      ]
+    }
+  ],
+  "note": "说明：节目为示例条目，可在本文件 groups[].programs 中增删改；在 program.audio 填入音频地址后即可在线播放与下载。"
+}

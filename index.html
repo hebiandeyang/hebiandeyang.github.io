@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>河边的羊 · 个人网站</title>
+<meta name="description" content="河边的羊的个人网站：电台点播、戊城世界观与资料分享。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e09a2d'/%3E%3Cpath d='M10 12h12M10 16h9M10 20h6' stroke='%23182330' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar"><div class="wrap" id="nav"></div></header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 id="heroTitle"></h1>
+      <p class="lead" id="heroLead"></p>
+      <div class="tags" id="heroTags"></div>
+      <div id="heroWave"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker" id="introKicker"></div><h2 id="introTitle"></h2></div>
+      <p style="font-size:16px;max-width:680px" id="intro"></p>
+      <ul style="font-size:15.5px;color:#3a444f;line-height:2;padding-left:20px" id="introList"></ul>
+      <p style="color:#6a7480;font-size:13.5px;margin-top:14px" id="introNote"></p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker" id="featKicker"></div><h2 id="featTitle"></h2></div>
+      <div class="grid feature" id="features"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap" id="footer"></div></footer>
+
+<script src="js/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SITE_FALLBACK = {
+    "brand": "河边的羊",
+    "nav": [
+      { "key": "index", "label": "首页", "href": "index.html" },
+      { "key": "aod",   "label": "点播", "href": "aod.html" },
+      { "key": "fccf",  "label": "戊城", "href": "fccf.html" },
+      { "key": "dload", "label": "下载", "href": "dload.html" }
+    ],
+    "home": {
+      "eyebrow": "河边的羊 · 个人网站",
+      "title": "在声波与城市之间，收藏一点热爱",
+      "lead": "这里是「河边的羊」的个人网站：收录我喜欢的电台节目点播，搭建虚构城市「戊城」的世界观与合作组织档案，也整理分享给朋友们的资料。整站由静态配置文件驱动，内容随时可以编辑更新。",
+      "tags": ["电台点播", "戊城世界观", "资料分享", "GitHub Pages"],
+      "introTitle": "这个网站是什么",
+      "introKicker": "关于本站",
+      "intro": "「河边的羊」是我的个人站点，把散落各处的兴趣放在一起：",
+      "introList": [
+        "点播：把各个电台的节目回放集中起来，随时回听；",
+        "戊城：一个我参与创作与协作的虚构城市世界，记录它的组织、日志与风光；",
+        "下载：整理文档、音频、图片与实用工具，和朋友分享。"
+      ],
+      "introNote": "整站无需数据库，内容都写在 data/ 目录的 JSON 配置文件里——改一处配置，页面随之更新。",
+      "featTitle": "网站里都有什么",
+      "featKicker": "四大板块"
+    },
+    "footerCols": [
+      { "title": "板块", "links": [
+        { "label": "首页", "href": "index.html" },
+        { "label": "点播", "href": "aod.html" },
+        { "label": "戊城", "href": "fccf.html" },
+        { "label": "下载", "href": "dload.html" } ] },
+      { "title": "点播", "links": [
+        { "label": "禾听", "href": "aod/vmgradio/index.html" },
+        { "label": "回南广播公司", "href": "aod/hrtvradio/index.html" },
+        { "label": "延庆人民广播电台", "href": "aod/yqfm/index.html" } ] },
+      { "title": "戊城媒体", "links": [
+        { "label": "戊城日志 · 公众号", "href": "fccf.html#media" },
+        { "label": "嘉楠服务器 · 公众号", "href": "fccf.html#media" },
+        { "label": "新禾视点 · B站", "href": "fccf.html#media" } ] },
+      { "title": "外部", "links": [
+        { "label": "总台云听", "href": "https://www.radio.cn/" },
+        { "label": "北京广播网", "href": "https://www.rbc.cn" },
+        { "label": "不息传播", "href": "https://buxicim2026.github.io/buxicim/" } ] }
+    ],
+    "copyright": "© 河边的羊 · 由静态配置文件驱动 · GitHub Pages 托管"
+  };
+
+  var FEATURES_FALLBACK = [
+    { "key": "aod", "title": "点播", "desc": "集中收录各电台节目回放：禾听、回南广播公司、延庆人民广播电台，以及总台云听、北京广播网等外部点播入口。", "href": "aod.html", "cta": "进入点播" },
+    { "key": "fccf", "title": "戊城", "desc": "虚构城市「戊城」的世界观与合作组织档案：城市介绍、发展日志、城市风采，以及各大媒体的入口。", "href": "fccf.html", "cta": "进入戊城" },
+    { "key": "dload", "title": "下载", "desc": "整理个人分享的资料与工具：文档、音频、图片等，按分类归档，方便取用。", "href": "dload.html", "cta": "进入下载" }
+  ];
+
+  var ICONS = {
+    radio: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 10l11-6v13" stroke="#182330" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="15" r="2.5" stroke="#182330" stroke-width="1.7"/><path d="M14 13.5v3" stroke="#182330" stroke-width="1.7" stroke-linecap="round"/><path d="M20 10.5c.8 1 .8 2.6 0 3.6M18 9c1.6 1.8 1.6 4.2 0 6" stroke="#e09a2d" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    city: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V9l5 3V7l6 3V5h5v15" stroke="#182330" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 20v-3h3v3M13 20v-3h3v3" stroke="#182330" stroke-width="1.7"/><path d="M9 12h3M16 12h3" stroke="#e09a2d" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    download: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4" stroke="#182330" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" stroke="#182330" stroke-width="1.7" stroke-linecap="round"/><path d="M5 16v3M19 16v3" stroke="#e09a2d" stroke-width="1.7" stroke-linecap="round"/></svg>'
+  };
+
+  Site.fetchJSON("data/site.json", SITE_FALLBACK).then(function (site) {
+    Site.renderShell(site, "index");
+    var h = site.home || SITE_FALLBACK.home;
+    var esc = Site.esc;
+
+    set("heroEyebrow", esc(h.eyebrow));
+    set("heroTitle", esc(h.title));
+    set("heroLead", esc(h.lead));
+    document.getElementById("heroTags").innerHTML = (h.tags || []).map(function (t) {
+      return '<span class="tag">' + esc(t) + "</span>";
+    }).join("");
+    document.getElementById("heroWave").innerHTML = Site.wave();
+
+    set("introKicker", esc(h.introKicker || ""));
+    set("introTitle", esc(h.introTitle));
+    set("intro", esc(h.intro));
+    document.getElementById("introList").innerHTML = (h.introList || []).map(function (s) {
+      return "<li>" + esc(s) + "</li>";
+    }).join("");
+    set("introNote", esc(h.introNote || ""));
+    set("featKicker", esc(h.featKicker || ""));
+    set("featTitle", esc(h.featTitle || ""));
+
+    var feats = site.homeFeatures || FEATURES_FALLBACK;
+    document.getElementById("features").innerHTML = feats.map(function (f) {
+      var icon = ICONS[f.key] || "";
+      return '<div class="card feature">' +
+        '<div class="icon">' + icon + "</div>" +
+        "<h3>" + esc(f.title) + "</h3>" +
+        "<p>" + esc(f.desc) + "</p>" +
+        '<a class="more" href="' + esc(f.href) + '">' + esc(f.cta) + "</a>" +
+        "</div>";
+    }).join("");
+  });
+
+  function set(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "key": "yqfm",
+  "name": "延庆人民广播电台",
+  "en": "YQ FM",
+  "freq": "Y · Q · F · M",
+  "eyebrow": "点播 · 延庆人民广播电台",
+  "title": "延庆人民广播电台点播",
+  "lead": "延庆人民广播电台的节目点播与回放。节目清单与音频地址在 data/stations/yqfm.json 中维护。",
+  "groups": [
+    {
+      "label": "新闻栏目",
+      "programs": [
+        { "title": "延庆新闻", "time": "07:00–07:30", "cycle": "每日", "dur": "30分钟", "audio": "", "desc": "延庆本地新闻。" },
+        { "title": "延庆故事", "time": "12:30–13:00", "cycle": "每日", "dur": "30分钟", "audio": "", "desc": "讲述延庆的人与事。" }
+      ]
+    },
+    {
+      "label": "生活与音乐",
+      "programs": [
+        { "title": "清晨早班车", "time": "08:00–09:00", "cycle": "每日", "dur": "60分钟", "audio": "", "desc": "早间生活服务与路况。" },
+        { "title": "音乐加油站", "time": "17:00–18:00", "cycle": "每日", "dur": "60分钟", "audio": "", "desc": "下班时段的音乐陪伴。" }
+      ]
+    }
+  ],
+  "note": "说明：节目为示例条目，可在本文件 groups[].programs 中增删改；在 program.audio 填入音频地址后即可在线播放与下载。"
+}

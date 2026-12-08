@@ -1,0 +1,27 @@
+{
+  "key": "vmgradio",
+  "name": "禾听",
+  "en": "VMG Radio",
+  "freq": "V · M · G",
+  "eyebrow": "点播 · 禾听",
+  "title": "禾听节目点播",
+  "lead": "禾听电台的节目回放集中于此，按栏目分组。节目清单与音频地址在 data/stations/vmgradio.json 中维护。",
+  "groups": [
+    {
+      "label": "常设栏目",
+      "programs": [
+        { "title": "禾听早报", "time": "07:00–08:00", "cycle": "每日", "dur": "60分钟", "audio": "", "desc": "清晨的禾听新闻与资讯。" },
+        { "title": "禾听午间", "time": "12:00–13:00", "cycle": "每日", "dur": "60分钟", "audio": "", "desc": "午间综合节目。" },
+        { "title": "禾听夜话", "time": "21:00–22:00", "cycle": "每日", "dur": "60分钟", "audio": "", "desc": "夜间谈心与音乐。" },
+        { "title": "周末点唱机", "time": "14:00–16:00", "cycle": "周六", "dur": "120分钟", "audio": "", "desc": "听众点歌与互动。" }
+      ]
+    },
+    {
+      "label": "特别节目",
+      "programs": [
+        { "title": "禾听周年特别直播", "time": "20:00–21:00", "cycle": "不定期", "dur": "60分钟", "audio": "", "desc": "台庆与节庆特别节目。" }
+      ]
+    }
+  ],
+  "note": "说明：节目为示例条目，可在本文件 groups[].programs 中增删改；在 program.audio 填入音频地址（支持 mp3/m4a/aac 等）后即可在线播放与下载。"
+}

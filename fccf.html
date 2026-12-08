@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>戊城 · 河边的羊</title>
+<meta name="description" content="戊城板块：虚构城市世界的合作组织档案，含城市介绍、发展日志、城市风采与媒体入口。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e09a2d'/%3E%3Cpath d='M10 12h12M10 16h9M10 20h6' stroke='%23182330' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar"><div class="wrap" id="nav"></div></header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 id="heroTitle"></h1>
+      <p class="lead" id="heroLead"></p>
+      <div id="heroWave"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker" id="introKicker"></div><h2 id="introTitle"></h2></div>
+      <p style="font-size:16px;max-width:700px" id="intro"></p>
+      <div class="grid" style="margin-top:22px" id="highlights"></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker" id="logsKicker"></div><h2 id="logsTitle"></h2></div>
+      <div class="timeline" id="logs"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker" id="citiesKicker"></div><h2 id="citiesTitle"></h2></div>
+      <div class="grid" id="cities"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="media">
+    <div class="wrap">
+      <div class="sec-head"><div class="kicker" id="mediaKicker"></div><h2 id="mediaTitle"></h2></div>
+      <p class="muted" id="mediaLead" style="margin:0 0 22px"></p>
+      <div class="grid qr-grid" id="mediaCards"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap" id="footer"></div></footer>
+
+<script src="js/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SITE_FALLBACK = {
+    "brand": "河边的羊",
+    "nav": [
+      { "key": "index", "label": "首页", "href": "index.html" },
+      { "key": "aod",   "label": "点播", "href": "aod.html" },
+      { "key": "fccf",  "label": "戊城", "href": "fccf.html" },
+      { "key": "dload", "label": "下载", "href": "dload.html" }
+    ],
+    "footerCols": [
+      { "title": "板块", "links": [
+        { "label": "首页", "href": "index.html" },
+        { "label": "点播", "href": "aod.html" },
+        { "label": "戊城", "href": "fccf.html" },
+        { "label": "下载", "href": "dload.html" } ] },
+      { "title": "点播", "links": [
+        { "label": "禾听", "href": "aod/vmgradio/index.html" },
+        { "label": "回南广播公司", "href": "aod/hrtvradio/index.html" },
+        { "label": "延庆人民广播电台", "href": "aod/yqfm/index.html" } ] },
+      { "title": "戊城媒体", "links": [
+        { "label": "戊城日志 · 公众号", "href": "fccf.html#media" },
+        { "label": "嘉楠服务器 · 公众号", "href": "fccf.html#media" },
+        { "label": "新禾视点 · B站", "href": "fccf.html#media" } ] },
+      { "title": "外部", "links": [
+        { "label": "总台云听", "href": "https://www.radio.cn/" },
+        { "label": "北京广播网", "href": "https://www.rbc.cn" },
+        { "label": "不息传播", "href": "https://buxicim2026.github.io/buxicim/" } ] }
+    ],
+    "copyright": "© 河边的羊 · 由静态配置文件驱动 · GitHub Pages 托管"
+  };
+
+  var FCCF_FALLBACK = {
+    "eyebrow": "戊城 · 虚构城市世界",
+    "title": "戊城合作组织档案",
+    "lead": "戊城是一个由多方协作共创的虚构城市世界：这里有共同发展的合作组织、不断书写的城市日志，以及各具风采的成员城市。以下内容均可在 data/fccf.json 中编辑更新。",
+    "introTitle": "戊城介绍",
+    "intro": "戊城是「河边的羊」与伙伴们共同构建的虚构城市世界与合作组织。它以城市为舞台，记录组织治理、区域协作与日常风云：从核心城市到特别自治区，从合作论坛到媒体矩阵，共同构成一个仍在生长的城市共同体。",
+    "introHighlights": [
+      { "label": "合作组织", "text": "多方协同、共同治理，围绕城市发展协作推进" },
+      { "label": "成员城市", "text": "戊城及回南特别自治区、嘉楠、新禾等城市风采" },
+      { "label": "媒体矩阵", "text": "戊城日志、嘉楠服务器、新禾视点等对外窗口" }
+    ],
+    "logsTitle": "戊城日志",
+    "logs": [
+      { "date": "2026年10月", "title": "城市风采持续上新", "text": "戊城及其成员城市的风采资料陆续整理发布，更多合作组织内容筹备中。" },
+      { "date": "2026年9月", "title": "媒体矩阵扩充", "text": "戊城日志、嘉楠服务器、新禾视点等媒体平台持续更新，对外发布渠道进一步理顺。" },
+      { "date": "2026年8月", "title": "合作组织人事调整", "text": "依据组织工作安排，对全相彬、何旸、岑康等成员的人事任免作出调整，并发布配套公报与专栏文案。" },
+      { "date": "2026年7月", "title": "第二届戊城合作高峰论坛", "text": "第二届戊城合作高峰论坛于瑜禾嘉楠召开，各成员城市围绕区域协作与传媒发展议题深入交流。" },
+      { "date": "2026年6月", "title": "回南特别自治区成立", "text": "原「回南服务器」正式更名改组为回南特别自治区，纳入戊城合作组织框架。" },
+      { "date": "2026年5月", "title": "戊城合作组织起步", "text": "戊城合作组织正式起步，确立以城市为舞台的协作方向，开始记录组织治理与区域发展。" }
+    ],
+    "citiesTitle": "城市风采",
+    "cities": [
+      { "name": "戊城", "tag": "核心城市", "text": "戊城合作组织的核心与总部所在，城市发展的枢纽，承担组织统筹与协作推进。" },
+      { "name": "回南特别自治区", "tag": "特别自治区", "text": "由原回南服务器改组而成，纳入合作组织框架的特别区域，保留自身的传媒与治理特色。" },
+      { "name": "嘉楠", "tag": "成员城市", "text": "承办戊城合作高峰论坛的城市之一，协作交流的前沿，关注区域发展动态。" },
+      { "name": "瑜禾嘉楠", "tag": "区域中心", "text": "第二届戊城合作高峰论坛的举办地，区域协作的中心，承接论坛与交流活动。" },
+      { "name": "新禾", "tag": "成员城市", "text": "新禾广播电视总台所在，承载戊城的传媒与表达，是内容产出的重要阵地。" }
+    ],
+    "mediaTitle": "关注戊城",
+    "mediaLead": "戊城的最新动态，请关注以下媒体平台。二维码图片可替换 assets/ 目录中的对应文件。",
+    "media": [
+      { "name": "戊城日志", "platform": "微信公众号", "qr": "", "url": "", "hint": "戊城日志" },
+      { "name": "嘉楠服务器", "platform": "微信公众号", "qr": "", "url": "", "hint": "嘉楠服务器" },
+      { "name": "新禾视点", "platform": "哔哩哔哩", "qr": "", "url": "", "hint": "新禾视点" }
+    ]
+  };
+
+  /* 二维码占位图案（装饰性，非真实二维码） */
+  function qrPlaceholderSvg() {
+    var s = '<svg width="92" height="92" viewBox="0 0 22 22" aria-hidden="true">';
+    var finders = [[0, 0], [18, 0], [0, 18]];
+    finders.forEach(function (p) {
+      s += '<rect x="' + p[0] + '" y="' + p[1] + '" width="4" height="4" fill="#182330" rx="0.4"/>';
+      s += '<rect x="' + (p[0] + 0.6) + '" y="' + (p[1] + 0.6) + '" width="2.8" height="2.8" fill="none" stroke="#e09a2d" stroke-width="0.5"/>';
+    });
+    var seed = 17;
+    for (var r = 4; r < 18; r++) {
+      for (var c = 4; c < 18; c++) {
+        if (r < 4 || c < 4) continue;
+        if (r >= 4 && c >= 4 && r < 18 && c < 18) {
+          seed = (seed * 73 + 29) % 1000;
+          if (seed % 3 < 1) s += '<rect x="' + c + '" y="' + r + '" width="0.85" height="0.85" fill="#182330" opacity=".85"/>';
+        }
+      }
+    }
+    return s + "</svg>";
+  }
+
+  Site.fetchJSON("data/site.json", SITE_FALLBACK).then(function (site) {
+    Site.renderShell(site, "fccf");
+    return Site.fetchJSON("data/fccf.json", FCCF_FALLBACK);
+  }).then(function (f) {
+    var esc = Site.esc;
+    set("heroEyebrow", esc(f.eyebrow));
+    set("heroTitle", esc(f.title));
+    set("heroLead", esc(f.lead));
+    document.getElementById("heroWave").innerHTML = Site.wave();
+
+    set("introKicker", "关于戊城");
+    set("introTitle", esc(f.introTitle));
+    set("intro", esc(f.intro));
+    document.getElementById("highlights").innerHTML = (f.introHighlights || []).map(function (x) {
+      return '<div class="card"><h3>' + esc(x.label) + "</h3><p>" + esc(x.text) + "</p></div>";
+    }).join("");
+    document.getElementById("highlights").classList.add("cols3");
+
+    set("logsKicker", "发展历程");
+    set("logsTitle", esc(f.logsTitle));
+    document.getElementById("logs").innerHTML = (f.logs || []).map(function (l) {
+      return '<div class="tl-item"><div class="date">' + esc(l.date) +
+        "</div><h4>" + esc(l.title) + "</h4><p>" + esc(l.text) + "</p></div>";
+    }).join("");
+
+    set("citiesKicker", "成员城市");
+    set("citiesTitle", esc(f.citiesTitle));
+    document.getElementById("cities").innerHTML = (f.cities || []).map(function (c) {
+      return '<div class="card city-card"><div class="city-tag">' + esc(c.tag) +
+        '</div><div class="city-name">' + esc(c.name) + "</div><p>" + esc(c.text) + "</p></div>";
+    }).join("");
+    document.getElementById("cities").classList.add("cols3");
+
+    set("mediaKicker", "媒体矩阵");
+    set("mediaTitle", esc(f.mediaTitle));
+    set("mediaLead", esc(f.mediaLead));
+    document.getElementById("mediaCards").innerHTML = (f.media || []).map(function (m) {
+      var box;
+      var hasImg = m.qr && /\.(png|jpg|jpeg|webp|svg)$/i.test(m.qr);
+      if (hasImg) {
+        box = '<div class="qr-box"><img src="' + esc(m.qr) + '" alt="' + esc(m.name) + '二维码"></div>';
+      } else {
+        box = '<div class="qr-box" aria-hidden="true">' + qrPlaceholderSvg() + "</div>";
+      }
+      var btn = (m.url && m.url !== "#")
+        ? '<a class="btn" href="' + esc(m.url) + '" target="_blank" rel="noopener">前往关注</a>'
+        : "";
+      return '<div class="card qr-card">' + box +
+        '<div class="media"><b>' + esc(m.name) + "</b>" + esc(m.platform) + "</div>" + btn +
+        "</div>";
+    }).join("");
+  });
+
+  function set(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
+})();
+</script>
+</body>
+</html>
